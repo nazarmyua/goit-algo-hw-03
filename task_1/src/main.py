@@ -14,7 +14,7 @@ def copy_file(item: Path, target: Path):
         print(f"Cannot copy file {item}: {e}")
 
 
-def copy(source: str, target: str = "dist"):
+def copy(source: Path, target: Path):
     for item in source.iterdir():
         if item.is_dir():
             target_subdir = target / item.name
@@ -24,7 +24,7 @@ def copy(source: str, target: str = "dist"):
             copy_file(item, target)
 
 
-def get_parameters() -> tuple[str, str]:
+def get_parameters() -> tuple[Path, Path]:
     if len(sys.argv) != 2:
         raise ValueError("Please provide source paths as command-line arguments")
     source = Path(sys.argv[1])

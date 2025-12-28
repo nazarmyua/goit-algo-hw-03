@@ -1,6 +1,12 @@
 import turtle
 
 
+def validate(order):
+    if order < 0:
+        raise ValueError("Order must be >= 0")
+    return True
+
+
 def koch_curve(t, order, size):
     if order == 0:
         t.forward(size)
@@ -15,8 +21,11 @@ def snowflake_curve(t, order, size):
         koch_curve(t, order, size)
         t.right(120)
 
+    t.done()
+
 
 def draw_koch_snowflake(order, size=300):
+    validate(order)
     window = turtle.Screen()
     window.bgcolor("white")
 

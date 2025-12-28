@@ -1,6 +1,6 @@
-import unittest
 import tempfile
 import shutil
+import unittest
 from pathlib import Path
 import unittest.mock as mock
 
